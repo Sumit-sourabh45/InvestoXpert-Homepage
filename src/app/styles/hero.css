@@ -1,0 +1,180 @@
+/* Hero and search */
+.hero {
+  background: black;
+  position: relative;
+  isolation: isolate;
+  color: white;
+  overflow: hidden;
+}
+.heroPhoto,
+.hero:after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.heroPhoto {
+  transform: scaleX(-1);
+  left: 5%;
+  right: -11.6%;
+}
+.hero:after {
+  content: "";
+  background: linear-gradient(90deg, #000 20%, #000b 35%, transparent 66%);
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 28px;
+  width: min(1240px, 90%);
+  margin: auto;
+}
+header img,
+footer img {
+  display: block;
+}
+header a + a {
+  background: white;
+  color: #111;
+  border-radius: 60px;
+  padding: 24px 32px;
+}
+.hero .wrap {
+  padding: 112px 0 105px;
+}
+.intro p:first-child {
+  font-size: 28px;
+  font-weight: 500;
+}
+h1 {
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.1;
+}
+h1 strong {
+  display: block;
+  font-weight: 700;
+  font-size: 100px;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-top: 9px;
+}
+.intro p:last-child {
+  font-size: 20px;
+  line-height: 1.6;
+  max-width: 480px;
+  margin-top: 22px;
+  font-weight: 300;
+}
+.search {
+  margin-top: 109px;
+  position: relative;
+}
+.modes {
+  display: flex;
+  width: fit-content;
+  background: #ffffff26;
+  backdrop-filter: blur(10px);
+  border-radius: 8px 8px 0 0;
+  border: 1px solid #ffffff55;
+  overflow: hidden;
+}
+.modes button {
+  padding: 0 55px;
+  height: 67px;
+  font-size: 24px;
+  font-weight: 500;
+  color: #fffb;
+}
+.modes [aria-pressed="true"] {
+  background: #ffffff70;
+  color: white;
+}
+.modes svg {
+  margin-left: 10px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 24% 51% 25%;
+  padding: 42px 30px;
+  background: white;
+  color: #696d74;
+  border-radius: 0 8px 8px 8px;
+}
+.fields label {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  gap: 7px;
+  padding: 0 13%;
+  position: relative;
+  font-size: 22px;
+  font-weight: 500;
+}
+.fields label + label {
+  padding: 0 10%;
+}
+.fields label:after {
+  content: "";
+  position: absolute;
+  height: 40px;
+  right: 0;
+  top: 25%;
+  border-right: 1px solid #ddd;
+}
+.fields span {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  height: 36px;
+}
+.fields select {
+  appearance: none;
+  font-size: 23px;
+  color: #292d35;
+  width: 100%;
+  padding-right: 20px;
+}
+.fields select + svg {
+  pointer-events: none;
+  margin-left: -40px;
+}
+.fields input {
+  width: 100%;
+  font-size: 12px;
+  font-weight: 300;
+}
+.fields .button {
+  font-size: 20px;
+  margin-left: 7px;
+}
+.search small {
+  position: absolute;
+  top: 100%;
+  background: black;
+  padding: 4px;
+}
+.partners {
+  background: #f6f7f7;
+}
+.partners .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 120px;
+  font-size: 12px;
+}
+.partners span {
+  padding-right: 38px;
+  border-right: 1px solid;
+}
+.partners img {
+  width: 9%;
+  height: auto;
+}
+.partners button {
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 10px 14px;
+}

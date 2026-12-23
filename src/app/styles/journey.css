@@ -1,0 +1,183 @@
+/* Journey */
+.journeyBanner,
+.about,
+.conversation {
+  display: grid;
+  grid-template-columns: 48% 52%;
+}
+.journeyBanner {
+  background: #01060c;
+  color: white;
+  min-height: 354px;
+}
+.journeyBanner > div:first-child {
+  padding: 62px 20px 24px 50px;
+}
+.journeyBanner .label {
+  border-bottom: 1px solid;
+  padding-bottom: 4px;
+}
+.journeyBanner h2 {
+  margin: 29px 0;
+}
+.journeyBanner p {
+  font-size: 14px;
+  font-weight: 300;
+  max-width: 385px;
+}
+.journeyBanner > div + div,
+.about > div + div,
+.conversation > div + div,
+.stepImage,
+.journey ol {
+  position: relative;
+}
+.commitment {
+  text-align: center;
+  margin: 34px auto;
+  font-weight: 300;
+}
+.commitment p {
+  max-width: 420px;
+  margin: auto;
+  font-size: 12px;
+  font-weight: 400;
+}
+.commitment p:before {
+  display: block;
+  content: "";
+  width: 62%;
+  margin: 13px auto;
+  border-top: 1px solid var(--pink);
+}
+.journey ol {
+  --step-gap: 24px;
+  padding: 0;
+  max-width: 1040px;
+  margin: auto;
+}
+.journey li {
+  display: flex;
+  gap: 10%;
+  align-items: center;
+  position: relative;
+}
+.journey li + li {
+  margin-top: var(--step-gap);
+}
+.journey li:nth-child(even) {
+  flex-direction: row-reverse;
+}
+@media (min-width: 681px) {
+  .journey li::before,
+  .journey li::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    background: #111;
+  }
+  .journey li::before {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .journey li::after {
+    width: 2px;
+    transform: translateX(-50%);
+    top: 0;
+    bottom: calc(-1 * var(--step-gap));
+  }
+  .journey li:first-child::after {
+    top: 50%;
+  }
+  .journey li:last-child::after {
+    bottom: 50%;
+  }
+}
+.stepImage,
+.step {
+  width: 45%;
+}
+.stepImage {
+  aspect-ratio: 2.04;
+  overflow: hidden;
+  border-radius: 7px;
+}
+.step {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  align-items: flex-start;
+}
+.step span {
+  font-size: 36px;
+}
+.step h3 {
+  font-size: 20px;
+  font-weight: 400;
+}
+.step h3:after,
+.about h2:after,
+.values p:after {
+  display: block;
+  content: "";
+  width: 25px;
+  border-bottom: 1px solid;
+  margin: 10px 0;
+}
+.step p {
+  margin-top: 12px;
+  line-height: 1.8;
+}
+.step svg {
+  width: 120px;
+  height: 120px;
+  color: var(--pink);
+  background: #fad1db;
+  padding: 31px;
+}
+li:nth-child(odd) .step svg {
+  order: 1;
+}
+.about {
+  margin: 108px 18px 0;
+  grid-template-columns: 43% 57%;
+  min-height: 470px;
+}
+.about h2 {
+  font-size: 44px;
+}
+.about p {
+  color: #666;
+}
+.values {
+  margin: -68px 47px 48px 0;
+  position: relative;
+  background: #fffbfb;
+  padding: 26px 0;
+  text-align: center;
+}
+.values article {
+  padding: 15px 34px;
+}
+.values article + article {
+  border-left: 1px solid #bbb;
+}
+.values svg {
+  height: 54px;
+  width: 54px;
+}
+.values h3 {
+  text-transform: uppercase;
+  margin: 15px 0;
+}
+.values p {
+  font-size: 12px;
+  font-weight: 300;
+}
+.values p:after {
+  margin: 16px auto;
+  width: 50px;
+}

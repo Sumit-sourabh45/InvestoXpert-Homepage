@@ -1,0 +1,58 @@
+/* Dialogs */
+dialog {
+  border: none;
+  border-radius: 16px;
+  width: min(550px, 92vw);
+  padding: 0;
+  color: #151515;
+  text-align: left;
+}
+dialog::backdrop {
+  background: #0009;
+}
+.modal {
+  padding: 32px;
+  font-size: 15px;
+}
+.modal h2 {
+  padding-right: 36px;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+.modal p,
+.body .modal p {
+  font-size: 14px;
+  margin: 14px 0;
+  color: #555;
+}
+.modal .cover {
+  margin: 16px 0;
+}
+.close {
+  position: absolute;
+  right: 20px;
+  top: 24px;
+  padding: 8px;
+}
+.full {
+  position: relative;
+  height: 55vh;
+}
+.full img {
+  object-position: center;
+}
+.booking,
+.booking label {
+  display: grid;
+  gap: 8px;
+}
+.booking input,
+.choice {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px;
+}
+.choice {
+  display: block;
+  margin: 8px 0;
+}

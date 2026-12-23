@@ -1,0 +1,119 @@
+/* Listings */
+.projects {
+  padding: 76px 0 126px;
+}
+.projects nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 10px;
+  flex-wrap: wrap;
+}
+.projects nav a:not(.link) {
+  padding: 7px 13px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+}
+.projects nav [aria-current="true"] {
+  background: var(--pink);
+  color: white;
+}
+.projects > .row + p {
+  margin: 2px 0 12px;
+}
+.projects .four {
+  padding-right: 20px;
+}
+.project .cover span,
+.project .builder,
+.offices .badge {
+  position: absolute;
+  left: 16px;
+  top: 9px;
+  background: white;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 500;
+}
+.project .builder {
+  object-fit: contain;
+  top: auto;
+  bottom: 0;
+  left: 8px;
+  padding: 0;
+  border-radius: 3px 3px 0 0;
+}
+.projectHeading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  align-items: center;
+}
+.city {
+  font-size: 24px;
+  font-weight: 500;
+}
+.projects .body p,
+.markets .row p {
+  font-size: 11px;
+  color: #888;
+  margin: 7px 0;
+}
+.projects strong {
+  color: #272727;
+  font-size: 14px;
+}
+.projects small {
+  float: right;
+  border: 1px solid #28a152;
+  color: #16733b;
+  border-radius: 12px;
+  padding: 1px 7px;
+  font-size: 7px;
+}
+.project .button,
+.markets .outline {
+  width: 100%;
+  justify-content: space-between;
+  padding: 8px 14px;
+  font-size: 10px;
+}
+.project:not(:first-child) .body > button:not(:hover) {
+  background: #999;
+}
+.markets {
+  margin-top: 202px;
+}
+.markets .row {
+  margin-bottom: 22px;
+  align-items: end;
+}
+.markets .row p {
+  font-weight: 300;
+  font-size: 16px;
+  max-width: 440px;
+  margin: 0;
+}
+.markets h2,
+.offices h2 {
+  font-size: 20px;
+  margin-top: 9px;
+}
+.markets .cover {
+  aspect-ratio: 1.74;
+}
+.markets .card {
+  border-radius: 4px;
+}
+.markets .outline {
+  font-size: 12px;
+  color: #777;
+}
+.empty {
+  padding: 32px;
+  background: #f7f7f7;
+}
+.empty a {
+  margin: 12px 16px 0 0;
+}

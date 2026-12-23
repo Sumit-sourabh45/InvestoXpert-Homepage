@@ -1,0 +1,125 @@
+/* News and awards */
+.news {
+  border-top: 1px solid #eee;
+  padding: 100px 0 160px;
+}
+.slider {
+  position: relative;
+}
+.slides {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: 16px;
+}
+.round {
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: calc(50% - 21px);
+}
+.prev {
+  left: -56px;
+}
+.next {
+  right: -56px;
+}
+.article {
+  display: grid;
+  grid-template-columns: 48% 1fr;
+  gap: 24px;
+  padding: 12px;
+  border: 1px solid #eedfde;
+  border-radius: 6px;
+}
+.article .cover {
+  height: 100%;
+  min-height: 182px;
+  aspect-ratio: auto;
+  border-radius: 7px 7px 0 0;
+}
+.article > div + div {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  padding: 9px 0;
+  gap: 10px;
+}
+.badge {
+  border-radius: 4px;
+  padding: 6px 12px;
+  text-align: center;
+  min-width: 106px;
+  font-size: 10px;
+}
+.article h3 {
+  font-size: 15px;
+}
+.article p,
+.article button {
+  font-size: 10px;
+  color: #777;
+}
+.article .row {
+  width: 100%;
+  font-size: 11px;
+}
+.publisher {
+  position: relative;
+  width: 92px;
+  height: 14px;
+}
+.publisher img,
+.full img {
+  object-fit: contain;
+  object-position: right;
+}
+.awards {
+  background: #eef3f5;
+  padding: 100px 0 28px;
+}
+.all {
+  margin-top: 37px;
+  width: 100%;
+  box-shadow: var(--shadow);
+}
+.consult {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  padding: 126px 0 115px;
+  background: #130e0b;
+}
+.consult:before {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  background:
+    linear-gradient(90deg, #000c, transparent),
+    url(/images/consult.webp) right center/270% 110%;
+  filter: blur(14px);
+  z-index: -1;
+}
+.consult .wrap {
+  padding-left: 95px;
+}
+.consult span {
+  font-size: 26px;
+}
+.consult h2,
+.journeyBanner h2 {
+  font-size: 40px;
+}
+.consult p {
+  font-size: 12px;
+  max-width: 565px;
+  margin: 10px 0 40px;
+}
+.consult .button {
+  font-size: 10px;
+  padding: 6px 12px;
+}

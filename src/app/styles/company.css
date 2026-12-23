@@ -1,0 +1,157 @@
+/* Company */
+.benefits {
+  background: #f4f1ef;
+  padding: 100px 0;
+}
+.benefits .wrap {
+  display: grid;
+  grid-template-columns: 1.9fr repeat(4, 1fr);
+  gap: 18px;
+  font-size: 12px;
+  font-weight: 300;
+}
+.benefits .heading {
+  max-width: 226px;
+}
+.benefits h2 {
+  font-size: 21px;
+}
+.benefits .heading p {
+  color: inherit;
+  font-size: 12px;
+}
+.benefits a {
+  display: block;
+  font-weight: 500;
+  margin-top: 13px;
+}
+.benefits .card {
+  padding: 19px;
+  box-shadow: 0 2px 5px #0004;
+}
+.benefits h3 {
+  font-size: 12px;
+  margin: 9px 0;
+}
+.benefits svg {
+  color: var(--pink);
+}
+.benefits article svg,
+.step svg {
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  background: #ffe5ed;
+  border-radius: 50%;
+}
+.benefits article:nth-child(3) svg {
+  background: #deffeb;
+  color: #198445;
+}
+.benefits article:nth-child(4) svg {
+  background: #e3f8ff;
+  color: #109de4;
+}
+.benefits article:nth-child(5) svg {
+  background: #fff2df;
+  color: #ef921c;
+}
+.offices {
+  padding: 150px 0;
+}
+.offices .row > p {
+  color: grey;
+  font-weight: 300;
+  font-size: 13px;
+  max-width: 650px;
+}
+.offices .grid {
+  margin: 24px 0;
+  gap: 26px 12px;
+}
+.offices .cover {
+  aspect-ratio: 1.7;
+}
+.offices .badge {
+  left: 8px;
+  background: var(--pink);
+  font-size: 12px;
+}
+.offices .body {
+  flex: 1;
+  padding: 9px 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  font-size: 10px;
+  color: #707070;
+}
+.offices h3 {
+  font-size: 18px;
+  color: #222;
+}
+.offices .body > p,
+.offices .body > a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.offices .card {
+  display: flex;
+  flex-direction: column;
+}
+.offices .body > p:first-of-type {
+  min-height: 45px;
+  flex: 1;
+}
+.offices .body svg,
+.conversation svg {
+  width: 14px;
+  height: 14px;
+}
+.offices .body svg {
+  color: black;
+}
+.actions {
+  gap: 8px;
+}
+.actions > *:not(dialog) {
+  flex: 1;
+  padding: 9px 3px;
+  gap: 3px;
+  font-size: 10px;
+}
+.stats,
+.values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-radius: 14px;
+}
+.stats {
+  padding: 27px 14px;
+  background: linear-gradient(90deg, #1c0209, #870c29, #1c0209);
+  color: white;
+  font-size: 13px;
+}
+.stats > div {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+}
+.stats > div + div {
+  border-left: 1px solid;
+}
+.stats svg {
+  width: 47px;
+  height: 47px;
+}
+.stats strong,
+.stats small,
+.thumbs small {
+  display: block;
+}
+.stats strong {
+  font-size: 29px;
+  font-weight: 400;
+}

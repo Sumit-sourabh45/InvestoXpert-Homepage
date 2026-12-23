@@ -1,0 +1,163 @@
+/* Stories and events */
+.stories {
+  background: #0b130f;
+  color: white;
+  padding: 124px 0;
+}
+.stories .wrap,
+.events {
+  display: grid;
+  grid-template-columns: 1fr 2.1fr 1.12fr;
+  gap: 32px;
+  align-items: center;
+}
+.stories h2 {
+  font-size: 32px;
+  font-weight: 400;
+}
+.stories .wrap > div:first-child > p {
+  font-size: 14px;
+  max-width: 208px;
+  margin: 22px 0;
+}
+.stories svg {
+  background: #ffffff33;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  padding: 12px;
+  fill: white;
+}
+.watch {
+  padding: 0;
+  font-weight: 400;
+  font-size: 16px;
+}
+.feature {
+  border: 1px solid #555;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.video,
+.thumbs span:first-child {
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: #000;
+}
+.video {
+  width: 100%;
+  aspect-ratio: 2.08;
+}
+.video img,
+.thumbs img {
+  opacity: 0.55;
+}
+.video svg,
+.thumbs svg {
+  z-index: 1;
+}
+.video svg {
+  width: 70px;
+  height: 70px;
+  padding: 21px;
+  border: 1px solid #ddd9;
+}
+.feature > div {
+  min-height: 113px;
+  padding: 12px 34px;
+  font-size: 11px;
+}
+.feature p {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.dots {
+  text-align: center;
+}
+.dots button {
+  padding: 6px;
+}
+.dots button:before {
+  display: block;
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #888;
+}
+.dots button[aria-pressed="true"]:before {
+  background: #fff;
+}
+.thumbs {
+  display: grid;
+  gap: 15px;
+}
+.thumbs button {
+  border: 1px solid #453d39;
+  border-radius: 6px;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+.thumbs span:first-child {
+  width: 35%;
+  aspect-ratio: 1;
+  align-items: end;
+  justify-items: end;
+}
+.thumbs small {
+  font-weight: 400;
+  margin-top: 6px;
+}
+.thumbs svg {
+  width: 32px;
+  height: 32px;
+  padding: 9px;
+}
+.events {
+  grid-template-columns: 1fr 3.35fr;
+  padding: 100px 70px 120px 0;
+}
+.events .heading p {
+  color: inherit;
+  margin: 8px 0 16px;
+  font-size: 12px;
+}
+.events h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.eventList .slides {
+  margin: 0;
+  grid-template-columns: 1.85fr repeat(3, 1fr);
+  gap: 6px;
+}
+.event {
+  height: 192px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.event > span {
+  display: flex;
+  text-align: left;
+  align-items: end;
+  text-transform: uppercase;
+  position: absolute;
+  inset: 0;
+  padding: 12px;
+  color: white;
+  font-size: 9px;
+  background: linear-gradient(transparent 35%, #000e);
+}
+.eventList .prev {
+  display: none;
+}
+.eventList .next {
+  right: -68px;
+}
