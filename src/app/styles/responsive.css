@@ -26,11 +26,11 @@
     padding: 32px 22px;
     grid-template-columns: 26% 48% 26%;
   }
-  .fields label,
-  .fields label + label {
+  .fields > :is(label, .autocomplete),
+  .fields .autocomplete {
     padding: 0 7%;
   }
-  .fields label,
+  .fields > :is(label, .autocomplete),
   .fields select,
   .fields .button {
     font-size: 18px;
@@ -253,7 +253,7 @@
 }
 @media (max-width: 800px) {
   .fields,
-  .fields label,
+  .fields > :is(label, .autocomplete),
   .fields select,
   .fields .button {
     font-size: 15px;
@@ -378,16 +378,16 @@
     border-radius: 0 0 8px 8px;
     padding: 17px;
   }
-  .fields label,
-  .fields label + label {
+  .fields > :is(label, .autocomplete),
+  .fields .autocomplete {
     padding: 0;
     font-size: 13px;
     gap: 0;
   }
-  .fields label:after {
+  .fields > :is(label, .autocomplete):after {
     display: none;
   }
-  .fields label + label {
+  .fields .autocomplete {
     border-top: 1px solid #ddd;
     padding-top: 10px;
   }

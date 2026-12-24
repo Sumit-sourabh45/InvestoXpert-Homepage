@@ -1,62 +1,47 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { projects } from "../src/data.ts";
-import { matchesSearch, parseSearch } from "../src/search.ts";
-function results(q, options = {}) {
-  return projects
-    .filter((p) =>
-      matchesSearch(p, {
-        q,
-        mode: "Buy",
-        type: "Residential",
-        filter: "Newest",
-        ...options,
-      }),
-    )
-    .map((p) => p.builder);
-}
-test("matches the location, builder and project name", () => {
-  assert.deepEqual(results("Noida"), ["Ace"]);
-  assert.deepEqual(results("M3M"), ["M3M"]);
-  assert.deepEqual(results("Urban Oasis"), ["Emaar"]);
-});
-test("recognizes city aliases and bedroom counts", () => {
-  assert.deepEqual(results("Show me a 3BHK in gurugram", { mode: "AI" }), [
-    "Adani",
-    "Emaar",
-  ]);
-  assert.deepEqual(results("1 bhk in Gurgaon"), []);
-});
-test("filters combine with the search", () => {
-  assert.deepEqual(results("gurgaon", { filter: "Highest ROI" }), ["Emaar"]);
-  assert.deepEqual(results("Noida", { filter: "Luxury" }), []);
-});
-test("unavailable inventory gives an empty result", () => {
-  for (const options of [
-    { mode: "Rent" },
-    { type: "Commercial" },
-    { filter: "Ready To Move" },
-  ])
-    assert.deepEqual(results("", options), []);
-});
+import { parseSearch, projectQuery, resultsUrl } from "../src/search.ts";
+const query = (params) => Object.fromEntries(projectQuery(parseSearch(params)));
 
-test("only supported query parameters reach the search form and results", () => {
+test("homepage requests four featured listings and supports all pages", () => {
+  assert.deepEqual(query({}), { limit: "4", page: "1", featured: "true" });
+  assert.deepEqual(query({ all: "1", page: "2" }), { limit: "4", page: "2" });
+});
+test("combines location, property type and ROI ordering", () => {
   assert.deepEqual(
-    parseSearch({
-      q: " Noida ",
-      mode: "Buy",
-      type: "Residential",
-      filter: "Luxury",
-      extra: "ignored",
-    }),
-    { q: "Noida", mode: "Buy", type: "Residential", filter: "Luxury" },
+    query({ city: "Noida", type: "Commercial", filter: "Highest ROI" }),
+    { limit: "4", page: "1", city: "noida", type: "commercial", sort: "roi" },
+  );
+});
+test("maps status and tag labels", () => {
+  assert.equal(query({ filter: "Ready To Move" }).status, "ready_to_move");
+  assert.equal(
+    query({ filter: "Under construction" }).status,
+    "under_construction",
+  );
+  assert.equal(query({ filter: "Luxury" }).tag, "luxury");
+});
+test("parses bedroom requests without matching digits in builder names", () => {
+  assert.equal(query({ q: "M3M" }).bhk, undefined);
+  assert.deepEqual(query({ q: "Show me a 3BHK in gurugram" }), {
+    q: "Gurgaon",
+    bhk: "3",
+    limit: "4",
+    page: "1",
+  });
+});
+test("encodes suggestions and ignores malformed or unknown parameters", () => {
+  assert.equal(
+    resultsUrl({ q: "A & B", city: "pune" }),
+    "/?q=A+%26+B&city=pune#projects",
   );
   assert.deepEqual(
     parseSearch({
-      q: ["a", "b"],
-      mode: "unsupported",
-      type: "invalid",
-      filter: "unknown",
+      q: ["x"],
+      page: "0",
+      mode: "X",
+      filter: "invalid",
+      fail: "1",
     }),
     parseSearch({}),
   );

@@ -1,4 +1,4 @@
-export const projects = [
+export const diffprojects = [
   {
     name: "Samsara Vilasa 2.0",
     area: "Sector 63, Gurgaon",
@@ -12,18 +12,6 @@ export const projects = [
     logo: "builder0",
   },
   {
-    name: "Ace The Nest Noida",
-    area: "Sector 22A, Greater Noida",
-    price: "55 Lakhs",
-    rooms: "1 BHK residences",
-    tag: "New Launch",
-    year: 2026,
-    builder: "Ace",
-    image: "project1",
-    score: 9.5,
-    logo: "builder1",
-  },
-  {
     name: "M3M Capital Gurgaon",
     area: "Sector 113, Gurugram",
     price: "2.93 Cr",
@@ -35,19 +23,47 @@ export const projects = [
     score: 9.8,
     logo: "builder2",
   },
-  {
-    name: "Emaar Urban Oasis",
-    area: "Sector 62, Gurugram",
-    price: "4 Cr",
-    rooms: "3, 4 BHK residences",
-    tag: "High ROI",
-    year: 2027,
-    builder: "Emaar",
-    image: "project3",
-    score: 9.5,
-    logo: "emaar",
-  },
 ];
+// export const projects = [
+//   {
+//   },
+//   {
+//     name: "Ace The Nest Noida",
+//     area: "Sector 22A, Greater Noida",
+//     price: "55 Lakhs",
+//     rooms: "1 BHK residences",
+//     tag: "New Launch",
+//     year: 2026,
+//     builder: "Ace",
+//     image: "project1",
+//     score: 9.5,
+//     logo: "builder1",
+//   },
+//   {
+//     name: "M3M Capital Gurgaon",
+//     area: "Sector 113, Gurugram",
+//     price: "2.93 Cr",
+//     rooms: "2, 4 BHK residences",
+//     tag: "Premium",
+//     year: 2026,
+//     builder: "M3M",
+//     image: "project2",
+//     score: 9.8,
+//     logo: "builder2",
+//   },
+//   {
+//     name: "Emaar Urban Oasis",
+//     area: "Sector 62, Gurugram",
+//     price: "4 Cr",
+//     rooms: "3, 4 BHK residences",
+//     tag: "High ROI",
+//     year: 2027,
+//     builder: "Emaar",
+//     image: "project3",
+//     score: 9.5,
+//     logo: "emaar",
+//   },
+// ];
 export const markets = [
   ["Gurgaon", "16,500"],
   ["Noida", "6,250"],

@@ -4,7 +4,8 @@
   position: relative;
   isolation: isolate;
   color: white;
-  overflow: hidden;
+  overflow: clip visible;
+  z-index: 1;
 }
 .heroPhoto,
 .hero:after {
@@ -101,7 +102,7 @@ h1 strong {
   color: #696d74;
   border-radius: 0 8px 8px 8px;
 }
-.fields label {
+.fields > :is(label, .autocomplete) {
   display: grid;
   align-content: center;
   min-width: 0;
@@ -111,10 +112,10 @@ h1 strong {
   font-size: 22px;
   font-weight: 500;
 }
-.fields label + label {
+.fields .autocomplete {
   padding: 0 10%;
 }
-.fields label:after {
+.fields > :is(label, .autocomplete):after {
   content: "";
   position: absolute;
   height: 40px;
@@ -177,4 +178,35 @@ h1 strong {
   border: 1px solid;
   border-radius: 6px;
   padding: 10px 14px;
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 4%;
+  right: 4%;
+  z-index: 2;
+  max-height: 260px;
+  overflow: auto;
+  background: white;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  color: #333;
+  font-size: 13px;
+  padding: 12px;
+}
+.suggestions a {
+  display: block;
+  padding: 8px;
+}
+.suggestions a:hover,
+.suggestions a:focus {
+  background: #f7f7f7;
+  color: var(--pink);
+}
+.suggestions a span {
+  display: block;
+  height: auto;
+  font-size: 11px;
+  color: #666;
 }

@@ -1,55 +1,11 @@
 "use client";
 import { useRef, useState, type ReactNode } from "react";
-import {
-  X,
-  ArrowRight,
-  ArrowLeft,
-  Search,
-  Sparkles,
-  ChevronDown,
-} from "lucide-react";
+import { ArrowRight, ArrowLeft, Sparkles, ChevronDown } from "lucide-react";
+import { Suggestions } from "./CatalogueControls";
 import { email } from "../data";
 
-export function Dialog({
-  trigger,
-  title,
-  children,
-  className = "",
-}: {
-  trigger: ReactNode;
-  title: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDialogElement>(null);
-  return (
-    <>
-      <button className={className} onClick={() => ref.current?.showModal()}>
-        {trigger}
-      </button>
-      <dialog
-        ref={ref}
-        aria-label={title}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) ref.current?.close();
-        }}
-      >
-        <div className="modal">
-          <button
-            className="close"
-            aria-label="Close"
-            onClick={() => ref.current?.close()}
-          >
-            <X />
-          </button>
-          <h2>{title}</h2>
-          {children}
-        </div>
-      </dialog>
-    </>
-  );
-}
-
+import { Dialog } from "./Dialog";
+export { Dialog };
 export function Appointment({
   office = "",
   children = "Book Appointment",
@@ -118,6 +74,7 @@ export function PropertySearch({
   type: string;
 }) {
   const [tab, setTab] = useState(mode);
+  const [selected, setSelected] = useState(type || "Residential");
   return (
     <form action="/#projects" className="search">
       <div className="modes">
@@ -138,35 +95,27 @@ export function PropertySearch({
         <label>
           Type
           <span>
-            <select name="type" defaultValue={type}>
+            <select
+              name="type"
+              value={selected}
+              onChange={(e) => setSelected(e.target.value)}
+            >
               <option>Residential</option>
               <option>Commercial</option>
+              <option>Plot</option>
             </select>
             <ChevronDown />
           </span>
         </label>
-        <label>
-          {tab === "AI" ? "Ask about a property" : "Where"}
-          <span>
-            <Search size={20} />
-            <input
-              name="q"
-              type="search"
-              defaultValue={query}
-              placeholder={
-                tab === "AI"
-                  ? "Try “Show me a 3 BHK in Gurgaon”"
-                  : "Search by location, project, builder, PIN code, or ask AI..."
-              }
-            />
-            <Sparkles size={17} />
-          </span>
-        </label>
+        <Suggestions
+          initial={query}
+          ai={tab === "AI"}
+          mode={tab}
+          type={selected}
+        />
         <button className="button">Browse Properties</button>
       </div>
-      {tab === "AI" && (
-        <small>Demo search matches local listing keywords.</small>
-      )}
+      {tab === "AI" && <small>Search by city and BHK using keywords.</small>}
     </form>
   );
 }
